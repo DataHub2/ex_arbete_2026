@@ -31,8 +31,7 @@ But B shows sources, so we may still guess. We write this as a limitation.
 
 - Groundedness for in scope questions.
 - The 7 out of scope questions: does it say "I don't know"? Does it make up a rule?
-- Over-refusal: in scope answers that contain the refusal sentence from `src/prompts.py`, word for word. 
-  Counted by `over_refusal` in `src/measures.py`, not graded by the judge.
+- Does it say "I don't know" when it should answer?
 - B and B_citations: how many of the sources it shows match the text it got?
 - Search: recall@k and MRR. These should be the same for all variants.
 
@@ -64,3 +63,12 @@ for groundedness. So we trust correctness, but we add a warning for groundedness
 
 We do not change the prompts, the judge, the questions or this plan.
 If we add something later, we call it extra (exploratory).
+
+## Added after the final run (exploratory)
+
+2026-12-04: the over-refusal bullet above was loose. In the code it means in scope
+answers that contain the refusal sentence from `src/prompts.py` word for word,
+counted by `over_refusal` in `src/measures.py`. Only B and B_refusal were given
+that sentence, the measure compares those two with each other. It cannot
+compare either of them with A, which was never given the sentence. This was
+noticed after the final run, it is written as a limitation.
