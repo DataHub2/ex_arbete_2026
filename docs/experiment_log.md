@@ -400,7 +400,6 @@ variant. Graders are told not to try to identify the variant. The grading is
 masked, not blind, and this is written as a limitation.
 
 **Next:** blind grading files for A and B are exported, 60 items per grader, in
-`manual_final`. Two graders work alone, Nasser (I) will decide disagreements. The key stays
-closed until both are done. `citation_accuracy` and `mcnemar` are promised in
-`analysis_plan.md` and are not written yet. MRR is promised too and was not kept from the runs, 
-but can be recomputed from `experiment_runs`.
+`manual_final`. Two graders work alone, Nasser (I) will decide disagreements. The key
+stays closed until both are done. `citation_accuracy`, `mcnemar` and
+`mean_reciprocal_rank` are now written in `src/measures.py`.
