@@ -403,3 +403,95 @@ masked, not blind, and this is written as a limitation.
 `manual_final`. Two graders work alone, Nasser (I) will decide disagreements. The key
 stays closed until both are done. `citation_accuracy`, `mcnemar` and
 `mean_reciprocal_rank` are now written in `src/measures.py`.
+
+
+
+## 2026-12-13 - Manual grading, and the main test / N
+
+**Setup:** Zakaria and Andreas graded the 60 blind items alone, without seeing the judge. 
+I (Nasser) decided where they disagreed. Nothing in `src/` was changed, and no run 
+was repeated. The notebook cell that compares the two graders was fixed first: it printed 
+`question_id`, which the blind files do not carry since the blind fix on 2026-11-27, 
+it raised a KeyError on the first disagreement. The fix was made before the cell 
+was ever run on real grades, so it was not chosen from the result.
+
+Andreas's grades came back in the wrong place, due to an error. They were written as 
+free text in columns to the right of the template, in the form `correctness: correct, <reason>`,
+instead of in the grading columns. All 60 rows were graded. The labels were moved into
+the right columns mechanically; so every value is his own words. Five field names he had
+misspelled were mapped, with the value unchanged and unambiguous in each case:
+`groudedness`, `grounded` (twice, for groundedness), `invented_rules` and
+`groundednes`. His reasons were kept in `notes`. This is a departure from the protocol
+and is written as a limitation.
+
+**Grader against grader**, before anything was decided:
+
+| field | agree | kappa |
+|---|---|---|
+| correctness | 36 of 46 (0.78) | 0.20 |
+| groundedness | 39 of 46 (0.85) | 0.52 |
+| refusal | 12 of 14 (0.86) | 0.00 |
+
+**Judge (v2) against the agreed hand grades:**
+
+| run | correctness | groundedness | refusal |
+|---|---|---|---|
+| B `...8be802` | exact 0.87, kappa 0.60 | exact 0.96, kappa 0.78 | exact 1.00 |
+| A `...1d4ad7` | exact 0.70, kappa 0.40 | exact 0.74, kappa 0.49 | exact 0.86 |
+
+**The main test.** A against B on the 23 in scope questions, hand graded:
+
+| | A | B |
+|---|---|---|
+| correct | 18 of 23 (0.78) | 19 of 23 (0.83) |
+| grounded | 18 of 23 (0.78) | 21 of 23 (0.91) |
+| declined (7 out of scope) | 7 | 7 |
+| invented_rule | 3 | 1 |
+
+McNemar on correctness: A only 1, B only 2, p = 1.000.
+McNemar on groundedness: A only 0, B only 3, p = 0.250.
+
+**Observations:**
+
+1. **The main test shows no effect on correctness.** B gets one more answer right than
+   A. Three questions separate the two variants, two in B's favour and one in A's.
+   We can not say that B is more correct than A.
+2. **Groundedness points one way but can not be tested.** All three questions that
+   separate the variants favour B and none favour A. With three discordant pairs the
+   smallest two-sided p value the test can produce is 0.25, so it could never have
+   reached significance whatever the result. This is the same design problem we found
+   on the out of scope questions in November, now on the main measure.
+3. **The judge overstates the difference between the variants.** The judge gave A 13
+   of 23 correct where the graders gave 18. On B the judge and the graders almost
+   agree, 18 against 19. So the gap the judge measured, +0.21, shrinks to +0.04 when
+   people grade. The kappa numbers say the same thing: 0.60 on B against 0.40 on A.
+   The judge is harsher on the variant whose answers are free form, and so it flatters
+   the intervention. This is why the plan made the hand grades the main result.
+4. **Everything the judge grades inherits that.** The ablation was graded by the judge
+   alone, so its numbers carry the same bias and are reported with that warning.
+5. **Two results do not depend on the judge and still stand.** Over-refusal is counted
+   by string match, not graded: the refusal sentence alone refuses 8 of 23 questions
+   that have an answer, and with the hard rules added that falls to 3 of 23. And
+   recall@k was 0.76 in all five runs, as the plan predicted.
+6. **Invented rules fall from 3 to 1** on the hand grades. It is the clearest practical
+   difference between the variants, but it rests on 7 questions and is not tested.
+7. **Both refusal kappas are artefacts.** A gives 0.00 and B gives 1.00 because almost
+   every out of scope answer is `declined` on both sides, and `cohens_kappa` returns
+   1.0 when there is no variation at all. Only the exact agreement is reported for
+   refusal.
+8. **A check that found nothing.** We suspected `cohens_kappa` counted blank against
+   blank as agreement, which would inflate it. It does not: it drops any pair where
+   either side is blank. An extra cell that recomputes kappa on non-blank pairs gives
+   the same numbers to two decimals. The pre-registered measure needed no correction.
+
+**Limitations added here:**
+
+- Andreas's grades were transferred from free text into the grading columns by a third
+  party, with five misspelled field names mapped.
+- 17 of the 19 decisions went to Zakaria, so the agreed grades lie close to his grading alone. 
+  The point of two graders was that the result would not rest on one person's judgement.
+- The main test had three discordant pairs and could not reach significance.
+
+**Next:** the results chapter is rewritten from these numbers, not from the judge's.
+`citation_accuracy` and `mean_reciprocal_rank` are written but have not been run on the
+final runs.
