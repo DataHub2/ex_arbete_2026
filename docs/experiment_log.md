@@ -484,6 +484,45 @@ McNemar on groundedness: A only 0, B only 3, p = 0.250.
    either side is blank. An extra cell that recomputes kappa on non-blank pairs gives
    the same numbers to two decimals. The pre-registered measure needed no correction.
 
+**Per question type, from the hand grades.** Correct for in scope questions,
+declined for out of scope:
+
+| type | n | A | B |
+|---|---|---|---|
+| single_section | 6 | 6 | 6 |
+| statutory_vs_company | 3 | 3 | 3 |
+| near_miss | 4 | 4 | 4 |
+| out_of_scope | 3 | 3 | 3 |
+| ai_policy | 4 | 3 | 3 |
+| hard_rule | 4 | 3 | 3 |
+| multi_section | 6 | 3 | 4 |
+
+9. **The failures sit in one question type.** Everything else is at or near the ceiling, 
+   and all seven out of scope questions are declined by both variants.
+   multi_section needs text from several sections at once, and recall@k for that
+   group was 0.58 with `top_k = 3`. Three slots can not reach three sections. 
+   The failure is in the search, not in the prompt. This answers RQ3.
+
+10. **That is also why the main test shows nothing.** B's changes are changes to the
+   prompt. They fixed what a prompt can fix: invented rules fell from 3 to 1 and
+   groundedness rose from 18 to 21. What is left are retrieval failures, and no
+   system prompt repairs those.
+
+11. **Three questions show the mechanism exactly.** These are the three where
+   recall@k was 0.00, so the search returned nothing useful.
+
+    - `final_19`, a hard rule about API keys. A answers wrongly and claims the policy
+      is missing. B answers correctly, because the rule was in its system prompt.
+    - `final_14`, a client quote, which needs the information classes. A is partial,
+      B is correct. The classes were in B's prompt.
+    - `final_20`, a personal ChatGPT account. That rule sits under approved AI tools.
+      It is not a hard rule and not an information class, so it was in neither the
+      search nor B's prompt. Both variants answer wrongly.
+
+   Two recovered and one did not, and the difference is whether the missing text was
+   in B's system prompt. This is three questions, so it shows the mechanism. It does
+   not measure it.
+    
 **Limitations added here:**
 
 - Andreas's grades were transferred from free text into the grading columns by a third
@@ -495,3 +534,17 @@ McNemar on groundedness: A only 0, B only 3, p = 0.250.
 **Next:** the results chapter is rewritten from these numbers, not from the judge's.
 `citation_accuracy` and `mean_reciprocal_rank` are written but have not been run on the
 final runs.
+
+**Added later, same day:** `citation_accuracy` and `mean_reciprocal_rank` were run
+on the five final runs.
+
+MRR is 0.82 over the 23 in scope questions and the same in all five runs, as recall@k was. 
+Retrieval does not depend on the prompt.
+
+Citations appear only where the prompt asked for them. B cites in 22 of 30 answers,
+with 25 citations. B_citations cites in 26 of 30, with 38. A, B_rules and B_refusal
+cite nothing, because they were never told to. All 63 citations name a source that was
+in the text the model was given.
+
+The measure checks that the cited source was in the context, not that it supports the
+claim. 1.00 means no source was invented, not that every citation is justified.
