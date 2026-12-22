@@ -1,4 +1,4 @@
-"""A small Streamlit page where you can ask the policy chatbot a question."""
+"""A small Streamlit page where you can ask the policy chatbot a question"""
 
 import streamlit as st
 from backend import make_pipelines, ask
@@ -8,6 +8,7 @@ st.set_page_config(page_title="Nordljus policy assistant", layout="wide")
 
 
 @st.cache_resource
+"""Makes the pipelines once and reuses them on every click"""
 def get_pipelines():
     return make_pipelines()
 
