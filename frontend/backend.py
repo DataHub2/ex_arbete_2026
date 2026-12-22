@@ -33,3 +33,11 @@ def make_pipelines():
         index = SdkIndex(client, cfg.index_name)
         pipelines[variant] = RagPipeline(cfg, index=index, llm_client=client)
     return pipelines
+
+
+def ask(pipelines, question, variants):
+    chunks = pipelines[variants[0]].retrieve(question)
+    answers = {}
+    for variant in variants:
+        answers[variant] = pipelines[variant].generate(question, chunks)
+    return chunks, answers
