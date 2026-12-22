@@ -8,8 +8,8 @@ st.set_page_config(page_title="Nordljus policy assistant", layout="wide")
 
 
 @st.cache_resource
-"""Makes the pipelines once and reuses them on every click"""
 def get_pipelines():
+    """Makes the pipelines once and reuses them on every click"""
     return make_pipelines()
 
 
@@ -18,8 +18,8 @@ st.caption("Ask about the policies of Nordljus Consulting AB")
 
 with st.form("ask"):
     question = st.text_area("Your question", placeholder="Ask about a Nordljus policy...")
-    asked = st.form_submit_button("Ask")
-
+    asked = st.form_submit_button("Ask", type="primary")
+    
 if asked and not question.strip():
     st.warning("Write a question first.")
 elif asked:
