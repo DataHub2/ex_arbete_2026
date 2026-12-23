@@ -34,6 +34,23 @@ st.markdown(
     [data-testid="stVerticalBlock"] {
         gap: 0.6rem;
     }
+    /* The question box is toned down until you point at it or click in it */
+    [data-testid="stTextArea"] textarea {
+        opacity: 0.55;
+        transition: opacity 0.2s;
+    }
+    [data-testid="stTextArea"] textarea:hover,
+    [data-testid="stTextArea"] textarea:focus {
+        opacity: 1;
+    }
+    /* The Clear button is toned down until you point at it */
+    .st-key-clear button {
+        opacity: 0.5;
+        transition: opacity 0.2s;
+    }
+    .st-key-clear button:hover {
+        opacity: 1;
+    }
     /* A thin line between the sources */
     .source {
         border-bottom: 1px solid rgba(255, 255, 255, 0.12);
@@ -112,30 +129,38 @@ EXAMPLES = [
 
 
 def use_example():
-    """Puts the chosen example in the question box and asks it"""
+    """Saves the chosen example so it is asked on this run"""
     chosen = st.session_state["example"]
     if chosen:
-        st.session_state["question"] = chosen
-        st.session_state["ask_example"] = True
+        st.session_state["example_question"] = chosen
         st.session_state["example"] = None
 
 
 st.title("Nordljus policy assistant", anchor=False)
 st.caption("Ask about the policies of Nordljus Consulting AB")
 
-with st.form("ask"):
-    question = st.text_area("Your question", placeholder="Ask about a Nordljus policy...", height=68, key="question")
-    asked = st.form_submit_button("Ask", type="primary")
+with st.form("ask", clear_on_submit=True):
+    typed = st.text_area("Your question", placeholder="Ask about a Nordljus policy...", height=68)
+    with st.container(horizontal=True, gap="small"):
+        asked = st.form_submit_button("Ask", type="primary")
+        st.form_submit_button("Clear", type="tertiary", key="clear")
 
-asked = asked or st.session_state.pop("ask_example", False)
+example = st.session_state.pop("example_question", None)
+if asked:
+    question = typed.strip()
+elif example:
+    question = example
+else:
+    question = ""
 
 # The example questions are only shown before a question is asked
-if not asked:
+if not asked and not example:
     st.pills("Try a question", EXAMPLES, key="example", on_change=use_example)
 
-if asked and not question.strip():
+if asked and not question:
     st.warning("Write a question first.")
-elif asked:
+elif question:
+    st.markdown(f"**You asked:** {question}")
     with st.spinner("Thinking..."):
         chunks, answers = ask(get_pipelines(), question, ["A", "B"])
 
