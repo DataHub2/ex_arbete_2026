@@ -1,10 +1,69 @@
-"""A small Streamlit page where you can ask the policy chatbot a question"""
+"""A Streamlit page where you can ask the policy chatbot a question"""
 
 import streamlit as st
 from backend import make_pipelines, ask
 from components import show_answer, show_chunks
 
 st.set_page_config(page_title="Nordljus policy assistant", layout="wide")
+st.markdown(
+    """
+    <style>
+    :root {--content-width: 80rem;}
+    [data-testid="stMainBlockContainer"] {
+        max-width: var(--content-width);
+        padding-top: 1.5rem;
+    }
+    [data-testid="stHeader"] {
+        display: none;
+    }
+    h1 {
+        font-size: 2rem !important;
+    }
+    h3 {
+        font-size: 1.05rem !important;
+        color: #9CC3FF !important;
+    }
+    [data-testid="stMarkdownContainer"] p {
+        font-size: 0.92rem;
+        line-height: 1.6;
+    }
+    [data-testid="stVerticalBlock"] {
+        gap: 0.6rem;
+    }
+    .source summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: #9CC3FF;
+        list-style: none;
+        padding: 0.3rem 0;
+    }
+    .source summary::-webkit-details-marker {
+        display: none;
+    }
+    .source summary::after {
+        content: "show text";
+        margin-left: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 400;
+        opacity: 0.6;
+    }
+    .source[open] summary::after {
+        content: "hide";
+    }
+    .source .score {
+        font-weight: 400;
+        font-size: 0.8rem;
+        opacity: 0.6;
+    }
+    .source p {
+        white-space: pre-line;
+        opacity: 0.85;
+        font-size: 0.88rem;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 
 @st.cache_resource
@@ -17,9 +76,9 @@ st.title("Nordljus policy assistant")
 st.caption("Ask about the policies of Nordljus Consulting AB")
 
 with st.form("ask"):
-    question = st.text_area("Your question", placeholder="Ask about a Nordljus policy...")
+    question = st.text_area("Your question", placeholder="Ask about a Nordljus policy...", height=68)
     asked = st.form_submit_button("Ask", type="primary")
-    
+
 if asked and not question.strip():
     st.warning("Write a question first.")
 elif asked:
