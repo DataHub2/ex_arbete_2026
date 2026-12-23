@@ -101,12 +101,37 @@ def get_pipelines():
     return make_pipelines()
 
 
+# Example questions from our test set
+EXAMPLES = [
+    "How many vacation days do I get?",
+    "Can I stay home when my kid is sick?",
+    "Can I paste an API key into Nordljus Assistant to debug a problem?",
+    "Can I put a client quote into Nordljus Assistant, and into Microsoft 365 Copilot?",
+    "What is our wellness allowance?",
+]
+
+
+def use_example():
+    """Puts the chosen example in the question box and asks it"""
+    chosen = st.session_state["example"]
+    if chosen:
+        st.session_state["question"] = chosen
+        st.session_state["ask_example"] = True
+        st.session_state["example"] = None
+
+
 st.title("Nordljus policy assistant", anchor=False)
 st.caption("Ask about the policies of Nordljus Consulting AB")
 
 with st.form("ask"):
-    question = st.text_area("Your question", placeholder="Ask about a Nordljus policy...", height=68)
+    question = st.text_area("Your question", placeholder="Ask about a Nordljus policy...", height=68, key="question")
     asked = st.form_submit_button("Ask", type="primary")
+
+asked = asked or st.session_state.pop("ask_example", False)
+
+# The example questions are only shown before a question is asked
+if not asked:
+    st.pills("Try a question", EXAMPLES, key="example", on_change=use_example)
 
 if asked and not question.strip():
     st.warning("Write a question first.")
