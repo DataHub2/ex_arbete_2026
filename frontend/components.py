@@ -5,22 +5,31 @@ import streamlit as st
 
 
 def show_answer(title, result):
-    """Shows one answer with a title and how long it took"""
+    """Shows one answer in a box with a title and how long it took"""
     with st.container(border=True):
-        st.subheader(title)
+        st.subheader(title, anchor=False)
         st.markdown(result["answer"])
         st.caption(f"Answered in {result['latency_ms']} ms")
 
 
 def show_chunks(chunks):
-    """Shows the sources in one box"""
+    """Shows the sources in one box, click a source to read its text."""
+    sources = []
+    for chunk in chunks:
+        text = chunk["text"]
+        heading = f"{chunk['document']} - {chunk['section']}"
+        if text.startswith(heading):
+            text = text[len(heading):].strip()
+
+        text = html.escape(text).replace("\n", "<br>")
+
+        sources.append(
+            f'<details class="source"><summary>'
+            f'<span class="section">{html.escape(chunk["section"])}</span>'
+            f'<span class="document">{html.escape(chunk["document"])}</span>'
+            f'<span class="score">score {chunk["score"]:.2f}</span>'
+            f"</summary><p>{text}</p></details>"
+        )
+
     with st.expander(f"Sources ({len(chunks)})"):
-        for chunk in chunks:
-            name = f"{chunk['document']} > {chunk['section']}"
-            text = html.escape(chunk["text"])
-            st.markdown(
-                f'<details class="source"><summary>{html.escape(name)}'
-                f' <span class="score">score {chunk["score"]:.2f}</span></summary>'
-                f"<p>{text}</p></details>",
-                unsafe_allow_html=True,
-            )
+        st.markdown("\n".join(sources), unsafe_allow_html=True)

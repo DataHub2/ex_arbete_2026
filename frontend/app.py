@@ -13,7 +13,7 @@ st.markdown(
         max-width: var(--content-width);
         padding-top: 1.5rem;
     }
-    /* Hides the top bar*/
+    /* Hides the top bar */
     [data-testid="stHeader"] {
         display: none;
     }
@@ -34,6 +34,14 @@ st.markdown(
     [data-testid="stVerticalBlock"] {
         gap: 0.6rem;
     }
+    /* A thin line between the sources */
+    .source {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 0.2rem 0;
+    }
+    .source:last-of-type {
+        border-bottom: none;
+    }
     /* Sources: click a name to show the text */
     .source summary {
         cursor: pointer;
@@ -41,6 +49,9 @@ st.markdown(
         color: #9CC3FF;
         list-style: none;
         padding: 0.3rem 0;
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
     }
     /* Hide the browser arrow */
     .source summary::-webkit-details-marker {
@@ -49,23 +60,34 @@ st.markdown(
     /* "show text" / "hide" after the name */
     .source summary::after {
         content: "show text";
-        margin-left: 0.5rem;
         font-size: 0.75rem;
         font-weight: 400;
         opacity: 0.6;
+        order: 1;
     }
     .source[open] summary::after {
         content: "hide";
     }
+    /* Document name in small grey text after the section */
+    .source .document {
+        font-weight: 400;
+        font-size: 0.8rem;
+        color: #E6EAF2;
+        opacity: 0.55;
+    }
+    /* Score on the far right */
     .source .score {
         font-weight: 400;
         font-size: 0.8rem;
         opacity: 0.6;
+        order: 2;
+        margin-left: auto;
     }
+    /* The text of a source */
     .source p {
-        white-space: pre-line;
         opacity: 0.85;
         font-size: 0.88rem;
+        margin: 0.2rem 0 0.6rem 0;
     }
     </style>
     """,
