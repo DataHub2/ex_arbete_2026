@@ -13,9 +13,11 @@ st.markdown(
         max-width: var(--content-width);
         padding-top: 1.5rem;
     }
+    /* Hides the top bar*/
     [data-testid="stHeader"] {
         display: none;
     }
+    /* Smaller headings */
     h1 {
         font-size: 2rem !important;
     }
@@ -23,13 +25,16 @@ st.markdown(
         font-size: 1.05rem !important;
         color: #9CC3FF !important;
     }
+    /* Smaller text in the answers */
     [data-testid="stMarkdownContainer"] p {
         font-size: 0.92rem;
         line-height: 1.6;
     }
+    /* Less space between the parts of the page */
     [data-testid="stVerticalBlock"] {
         gap: 0.6rem;
     }
+    /* Sources: click a name to show the text */
     .source summary {
         cursor: pointer;
         font-weight: 600;
@@ -37,9 +42,11 @@ st.markdown(
         list-style: none;
         padding: 0.3rem 0;
     }
+    /* Hide the browser arrow */
     .source summary::-webkit-details-marker {
         display: none;
     }
+    /* "show text" / "hide" after the name */
     .source summary::after {
         content: "show text";
         margin-left: 0.5rem;
@@ -72,7 +79,7 @@ def get_pipelines():
     return make_pipelines()
 
 
-st.title("Nordljus policy assistant")
+st.title("Nordljus policy assistant", anchor=False)
 st.caption("Ask about the policies of Nordljus Consulting AB")
 
 with st.form("ask"):
