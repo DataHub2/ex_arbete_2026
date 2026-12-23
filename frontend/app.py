@@ -17,6 +17,10 @@ st.markdown(
     [data-testid="stHeader"] {
         display: none;
     }
+    /* Hides the line at the top of the page */
+    [data-testid="stDecoration"] {
+        display: none;
+    }
     /* Smaller headings */
     h1 {
         font-size: 2rem !important;
