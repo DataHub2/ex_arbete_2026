@@ -1,2 +1,2 @@
-streamlit
-databricks-sdk
+streamlit==1.69.0
+databricks-sdk==0.180.0

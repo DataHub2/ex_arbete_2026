@@ -7,6 +7,7 @@ from databricks.sdk import WorkspaceClient
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(ROOT))
 
+from src.prompts import REFUSAL_SENTENCE
 from src.rag import RagConfig, RagPipeline
 
 
@@ -43,5 +44,7 @@ def ask(pipelines, question, variants):
     chunks = pipelines[variants[0]].retrieve(question)
     answers = {}
     for variant in variants:
-        answers[variant] = pipelines[variant].generate(question, chunks)
+        result = pipelines[variant].generate(question, chunks)
+        result["declined"] = REFUSAL_SENTENCE in result["answer"]
+        answers[variant] = result
     return chunks, answers
