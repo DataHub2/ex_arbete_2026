@@ -8,6 +8,8 @@ def show_answer(title, result):
     """Shows one answer in a box with a title and how long it took"""
     with st.container(border=True):
         st.subheader(title, anchor=False)
+        if result["declined"]:
+            st.markdown(":red-badge[Declined]")
         st.markdown(result["answer"])
         st.caption(f"Answered in {result['latency_ms']} ms")
 
