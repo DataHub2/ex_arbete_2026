@@ -139,8 +139,10 @@ def use_example():
 st.title("Nordljus policy assistant", anchor=False)
 st.caption("Ask about the policies of Nordljus Consulting AB")
 
+# clear_on_submit empties the box after Ask
 with st.form("ask", clear_on_submit=True):
     typed = st.text_area("Your question", placeholder="Ask about a Nordljus policy...", height=68)
+    # Ask and Clear next to each other.
     with st.container(horizontal=True, gap="small"):
         asked = st.form_submit_button("Ask", type="primary")
         st.form_submit_button("Clear", type="tertiary", key="clear")
